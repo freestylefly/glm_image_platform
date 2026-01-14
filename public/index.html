@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLM-Image AI 生图平台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div>
+          <h1>🎨 GLM-Image AI 生图平台</h1>
+          <p class="subtitle">输入描述，AI 帮你生成精美图片</p>
+        </div>
+        <button id="settings-btn" class="settings-btn" title="API 设置">⚙️ 设置</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- API Key Notice -->
+      <section class="api-notice" id="api-notice" style="display: none;">
+        <span class="notice-icon">🔑</span>
+        <div class="notice-content">
+          <p>请先配置您的 API Key 才能使用生图功能</p>
+          <button id="configure-api-btn" class="btn-text">立即配置</button>
+        </div>
+      </section>
+
+      <!-- Input Section -->
+      <section class="input-section">
+        <div class="form-group">
+          <label for="prompt-input">图片描述</label>
+          <textarea
+            id="prompt-input"
+            placeholder="例如：一只可爱的橘猫，坐在窗台上，阳光洒在它的毛发上，数字艺术，高清细节..."
+            rows="4"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="model-select">模型选择</label>
+          <select id="model-select">
+            <option value="glm-image">GLM-Image</option>
+          </select>
+        </div>
+
+        <button id="generate-btn" class="btn-primary">
+          <span class="btn-icon">🎨</span>
+          <span class="btn-text">生成图片</span>
+        </button>
+      </section>
+
+      <!-- Result Section -->
+      <section class="result-section" id="result-section" style="display: none;">
+        <h2>生成结果</h2>
+        <div class="result-content">
+          <div class="image-container" id="image-container">
+            <!-- Generated image will be displayed here -->
+          </div>
+
+          <div class="result-actions">
+            <button id="download-btn" class="btn-secondary">
+              ⬇️ 下载图片
+            </button>
+            <button id="new-generate-btn" class="btn-secondary">
+              ✨ 重新生成
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Error Section -->
+      <section class="error-section" id="error-section" style="display: none;">
+        <div class="error-content">
+          <span class="error-icon">⚠️</span>
+          <p id="error-message"></p>
+          <button id="retry-btn" class="btn-secondary">重试</button>
+        </div>
+      </section>
+
+      <!-- History Section -->
+      <section class="history-section" id="history-section" style="display: none;">
+        <h2>生成历史</h2>
+        <div class="history-list" id="history-list">
+          <!-- History items will be added here -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Powered by GLM-Image API | 智谱 AI 大模型开放平台</p>
+    </footer>
+  </div>
+
+  <!-- API Settings Modal -->
+  <div id="settings-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>API 设置</h2>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="api-key-input">GLM-Image API Key</label>
+          <input
+            type="password"
+            id="api-key-input"
+            placeholder="请输入您的 API Key (格式: id.secret)"
+            class="api-input"
+          >
+          <small class="help-text">
+            API Key 仅存储在您的浏览器本地，不会上传到服务器
+            <br>
+            <a href="https://open.bigmodel.cn/" target="_blank">获取 API Key →</a>
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>当前状态</label>
+          <div id="api-status" class="api-status">
+            <span class="status-indicator"></span>
+            <span class="status-text">未配置</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="save-api-btn" class="btn-primary">保存</button>
+          <button id="clear-api-btn" class="btn-secondary">清除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
